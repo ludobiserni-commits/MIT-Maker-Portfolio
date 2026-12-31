@@ -1,0 +1,181 @@
+{
+  "@@locale": "en",
+  "settingsTitle": "Settings",
+  "language": "Language",
+  "languageDescription": "Choose the language used by the app.",
+  "systemLanguage": "System",
+  "italian": "Italiano",
+  "english": "English",
+  "appTheme": "App theme",
+  "light": "Light",
+  "dark": "Dark",
+  "automatic": "System",
+  "toolOrder": "Tool list order",
+  "toolOrderAlphabeticalDescription": "Sort tools alphabetically within each list.",
+  "toolOrderCustomDescription": "Drag the handle to reorder tools or move them between lists.",
+  "toolOrderRecentDescription": "Show recently used tools first.",
+  "alphabetical": "Alphabetical",
+  "custom": "Custom",
+  "lastUsed": "Last used",
+  "resetToolLists": "Restore default lists",
+  "toolListsRestored": "Tool lists restored to their defaults.",
+  "multiTouchUndo": "Multi-touch undo and redo",
+  "multiTouchUndoDescription": "Two-finger tap = undo; three-finger tap = redo",
+  "recognizeShapes": "Recognize shapes while drawing",
+  "recognizeShapesDescription": "Turn long strokes into editable shapes",
+  "filledShapes": "Filled shapes by default",
+  "filledShapesDescription": "New shapes are filled when enabled",
+  "googleDrive": "Google Drive",
+  "driveQuotaWarning": "Warning: Drive storage is full or over quota",
+  "noAccountConnected": "No account connected",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "saveToDrive": "Save to Drive",
+  "restoreFromDrive": "Restore from Drive",
+  "homeTitle": "Bubble Notes",
+  "appSettings": "App settings",
+  "appThemeTooltip": "App theme",
+  "newDocument": "New document",
+  "importBnote": "Import .bnote",
+  "allFolders": "All",
+  "emptyLibraryTitle": "Your library is empty",
+  "emptyLibraryDescription": "Create your first note to get started.",
+  "createFirstNote": "Create your first note",
+  "deleteDocuments": "Delete documents",
+  "deleteCountConfirmation": "Delete {count} documents? This cannot be undone.",
+  "@deleteCountConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "create": "Create",
+  "rename": "Rename",
+  "folder": "Folder",
+  "changeCover": "Change cover",
+  "sharePdf": "Share PDF",
+  "exportPptx": "Export PPTX",
+  "shareBnote": "Share .bnote",
+  "savePdfToFile": "Save PDF to file",
+  "saveBnoteToFile": "Save .bnote to file",
+  "saveBnoteToDrive": "Save .bnote to Google Drive",
+  "moveToFolder": "Move to folder",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "renameDocument": "Rename document",
+  "deleteDocumentConfirmation": "Delete \"{title}\"? This cannot be undone.",
+  "@deleteDocumentConfirmation": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfPageOrder": "PDF page order",
+  "pageNumber": "Page {number}",
+  "@pageNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "export": "Export",
+  "open": "Open",
+  "download": "Download",
+  "device": "Device ({count})",
+  "@device": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "googleDriveCount": "Google Drive ({count})",
+  "@googleDriveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newDocumentTitle": "New document",
+  "title": "Title",
+  "myNotes": "My notes",
+  "cover": "Cover",
+  "addCover": "Add cover",
+  "documentBackgroundColor": "Document background color",
+  "background": "Background",
+  "white": "White",
+  "grid": "Grid",
+  "lines": "Lines",
+  "dots": "Dots",
+  "selectedImage": "Image selected",
+  "selectedPdf": "PDF selected",
+  "imagePdf": "Image/PDF",
+  "paperSize": "Paper size",
+  "unlimited": "Infinite",
+  "portrait": "Portrait",
+  "landscape": "Landscape",
+  "infiniteCanvasDescription": "Infinite canvas with a continuous grid for maps and freeform notes.",
+  "paperDescription": "{format} sheet ({dimensions} · {points} pt)",
+  "@paperDescription": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "dimensions": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "cropCover": "Crop cover",
+  "useCrop": "Use crop",
+  "skip": "Skip",
+  "zoomValue": "Zoom {value}",
+  "@zoomValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "coordinateValue": "{axis} {value}",
+  "@coordinateValue": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyDocumentList": "No documents",
+  "emptyDocumentHint": "Create your first note",
+  "driveFilesTitle": ".bnote files in Google Drive (Bubble Notes folder)",
+  "refreshDrive": "Refresh from Drive",
+  "noDriveFiles": "No .bnote files found in Google Drive.",
+  "selectedImageBackground": "Image selected",
+  "selectedPdfBackground": "PDF selected",
+  "cropBackground": "Crop background",
+  "cropCoverTitle": "Crop cover",
+  "use": "Use",
+  "crop": "Crop",
+  "backgroundImagePdfHelp": "Choose an image or PDF to use as the page background.",
+  "customColor": "Custom page color",
+  "toolPreferences": "Tool preferences"
+}

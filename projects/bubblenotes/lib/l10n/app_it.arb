@@ -1,0 +1,181 @@
+{
+  "@@locale": "it",
+  "settingsTitle": "Impostazioni",
+  "language": "Lingua",
+  "languageDescription": "Scegli la lingua usata dall'app.",
+  "systemLanguage": "Sistema",
+  "italian": "Italiano",
+  "english": "English",
+  "appTheme": "Tema applicazione",
+  "light": "Chiaro",
+  "dark": "Scuro",
+  "automatic": "Automatico",
+  "toolOrder": "Ordine strumenti nelle liste",
+  "toolOrderAlphabeticalDescription": "Ordina gli strumenti in ogni lista in ordine alfabetico.",
+  "toolOrderCustomDescription": "Trascina il puntino per riordinare gli strumenti o spostarli tra le liste.",
+  "toolOrderRecentDescription": "Mostra prima gli strumenti usati di recente.",
+  "alphabetical": "Alfabetico",
+  "custom": "Personalizzato",
+  "lastUsed": "Usati di recente",
+  "resetToolLists": "Ripristina liste predefinite",
+  "toolListsRestored": "Liste strumenti ripristinate ai valori predefiniti.",
+  "multiTouchUndo": "Annulla e ripeti con tocchi multipli",
+  "multiTouchUndoDescription": "Tocco con 2 dita = annulla; con 3 dita = ripeti",
+  "recognizeShapes": "Riconosci le forme mentre scrivi",
+  "recognizeShapesDescription": "Trasforma i tratti lunghi in forme modificabili",
+  "filledShapes": "Forme piene predefinite",
+  "filledShapesDescription": "Se attivo, le nuove forme sono piene",
+  "googleDrive": "Google Drive",
+  "driveQuotaWarning": "Attenzione: spazio Drive pieno o quota superata",
+  "noAccountConnected": "Nessun account collegato",
+  "signIn": "Accedi",
+  "signOut": "Esci",
+  "saveToDrive": "Salva su Drive",
+  "restoreFromDrive": "Ripristina da Drive",
+  "homeTitle": "Bubble Notes",
+  "appSettings": "Impostazioni app",
+  "appThemeTooltip": "Tema app",
+  "newDocument": "Nuovo documento",
+  "importBnote": "Importa .bnote",
+  "allFolders": "Tutte",
+  "emptyLibraryTitle": "La libreria è vuota",
+  "emptyLibraryDescription": "Crea la tua prima nota per iniziare.",
+  "createFirstNote": "Crea la tua prima nota",
+  "deleteDocuments": "Elimina documenti",
+  "deleteCountConfirmation": "Eliminare {count} documenti? L'azione non è reversibile.",
+  "@deleteCountConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Annulla",
+  "delete": "Elimina",
+  "save": "Salva",
+  "create": "Crea",
+  "rename": "Rinomina",
+  "folder": "Cartella",
+  "changeCover": "Cambia cover",
+  "sharePdf": "Condividi PDF",
+  "exportPptx": "Esporta PPTX",
+  "shareBnote": "Condividi .bnote",
+  "savePdfToFile": "Salva PDF su file",
+  "saveBnoteToFile": "Salva .bnote su file",
+  "saveBnoteToDrive": "Salva .bnote su Google Drive",
+  "moveToFolder": "Sposta in cartella",
+  "selectedCount": "{count} selezionati",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "renameDocument": "Rinomina documento",
+  "deleteDocumentConfirmation": "Eliminare \"{title}\"? L'azione non è reversibile.",
+  "@deleteDocumentConfirmation": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfPageOrder": "Ordine pagine PDF",
+  "pageNumber": "Pagina {number}",
+  "@pageNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "export": "Esporta",
+  "open": "Apri",
+  "download": "Scarica",
+  "device": "Dispositivo ({count})",
+  "@device": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "googleDriveCount": "Google Drive ({count})",
+  "@googleDriveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newDocumentTitle": "Nuovo documento",
+  "title": "Titolo",
+  "myNotes": "Le mie note",
+  "cover": "Cover",
+  "addCover": "Aggiungi cover",
+  "documentBackgroundColor": "Colore sfondo documento",
+  "background": "Sfondo",
+  "white": "Bianco",
+  "grid": "Quadretti",
+  "lines": "Righe",
+  "dots": "Puntini",
+  "selectedImage": "Immagine selezionata",
+  "selectedPdf": "PDF selezionato",
+  "imagePdf": "Immagine/PDF",
+  "paperSize": "Formato foglio",
+  "unlimited": "Illimitato",
+  "portrait": "Verticale",
+  "landscape": "Orizzontale",
+  "infiniteCanvasDescription": "Canvas infinito con griglia continua per mappe e appunti liberi.",
+  "paperDescription": "Foglio {format} ({dimensions} · {points} pt)",
+  "@paperDescription": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "dimensions": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "cropCover": "Ritaglia cover",
+  "useCrop": "Usa ritaglio",
+  "skip": "Salta",
+  "zoomValue": "Zoom {value}",
+  "@zoomValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "coordinateValue": "{axis} {value}",
+  "@coordinateValue": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyDocumentList": "Nessun documento",
+  "emptyDocumentHint": "Crea il tuo primo foglio di note",
+  "driveFilesTitle": "File .bnote su Google Drive (cartella Bubble Notes)",
+  "refreshDrive": "Aggiorna da Drive",
+  "noDriveFiles": "Nessun file .bnote trovato su Google Drive.",
+  "selectedImageBackground": "Immagine selezionata",
+  "selectedPdfBackground": "PDF selezionato",
+  "cropBackground": "Ritaglia sfondo",
+  "cropCoverTitle": "Ritaglia cover",
+  "use": "Usa",
+  "crop": "Usa ritaglio",
+  "backgroundImagePdfHelp": "Scegli un'immagine o un PDF da usare come sfondo del foglio.",
+  "customColor": "Colore pagina personalizzato",
+  "toolPreferences": "Preferenze strumenti"
+}
