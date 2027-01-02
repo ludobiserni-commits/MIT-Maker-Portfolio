@@ -1,6 +1,6 @@
 # Bubblenotes
 
-**Demo video link:** pending. If the video is not publicly hosted, attach a video of no more than 2:00 directly in SlideRoom.  
+**Demo video:** pending.  
 **Source:** [GitHub repository](https://github.com/ludobiserni/MIT-Maker-Portfolio/tree/main/projects/bubblenotes)
 
 ## Motivation
@@ -14,24 +14,22 @@ I wanted a fast, versatile personal note-taking app that could make studying and
 - OCR for handwritten strokes, PDF and PowerPoint export, and portable `.bnote` files.
 - Optional Google Drive sync and Italian/English localization.
 
-These are implemented features described by the project source and README; platform-specific behavior still needs to be checked on the reviewer’s target device.
-
 ## In progress and known limitations
 
 The auto-layout engine is still imperfect. It supports tree, radial, and graph/original layouts. It builds directed and neutral edges from the selected bubbles, detects strongly connected directed components, derives hierarchy levels, then places nodes and relaxes overlaps inside the available bounds.
 
-Known trade-offs visible in the implementation:
+Known trade-offs:
 
 - Tree layout removes back edges found during depth-first traversal to make a cyclic graph drawable. That produces a spanning-tree-like view and can omit relationships from the placement structure.
 - The force-based graph/original layout runs a fixed 250 simulation steps, then a 160-step overlap relaxation loop. The fixed iteration budget gives predictable work, but does not guarantee a globally clean arrangement for dense or irregular graphs.
 - Radial placement groups bubbles by computed level and spaces each ring uniformly. Uneven bubble sizes or many nodes at one level can still create crowded layouts.
 - Layout positions are clamped to bounds. A selection wider or taller than the available area can therefore remain crowded at the edges; the scale adjustment is capped at 0.60.
-- Multiple roots, neutral connections, self-links, directed cycles, anchored bubbles, and mixed bubble dimensions affect the result. The current focused test file covers directed and neutral self-connections; it does not establish that all these cases are resolved.
+- Multiple roots, neutral connections, self-links, directed cycles, anchored bubbles, and mixed bubble dimensions affect the result. Current tests cover self-connections and core editor regressions, not all dense or mixed-size graph cases yet.
 - Layout computation updates hierarchy and loop metadata on selected bubbles, so a layout is also a state change, not only a visual rearrangement.
 
 ## Architecture
 
-The names below are taken from the current source tree.
+Main modules:
 
 ```mermaid
 flowchart TD
@@ -50,11 +48,8 @@ flowchart TD
 
 ## Iterations
 
-The source directory has no Git metadata, so an exact version-by-version history cannot be reconstructed. File timestamps show active changes on December 30–31, 2026, but they do not prove the order or intent of design decisions. This journal records the observable current state and leaves earlier iterations for dated evidence from the maker.
-
-1. **Current usable build:** Flutter app with canvas, document model, storage, export, and auto-layout variants.
-2. **Current auto-layout implementation:** graph classification, directed-cycle marking, tree/radial/force-based placement, bounds handling, and overlap relaxation.
-3. **Next evidence needed:** add dated sketches/screenshots and real before/after examples from earlier builds; do not infer missing history from file timestamps.
+- **Initial public snapshot (Dec 31, 2026, `7cbb900`):** Flutter app with canvas, document model, local `.bnote` storage, exports, OCR, optional Drive sync, and three auto-layout modes.
+- **Input and stability fixes (Jan 2, 2027, `37a3eec`):** fixed folder-move dialog disposal, corner resize without scaling bubble contents, zoom-scaled border grab threshold, multi-touch pointer cancellation, 3-finger redo tracking, curve-based arrow hit-testing and enabled arrow filters, and multiline newline handling in text boxes, tables, and PDF rendering.
 
 ## Quickstart
 
@@ -66,15 +61,15 @@ flutter test
 flutter run -d windows
 ```
 
-The test command checks the tests included in `test/`. A full local run requires the Flutter Windows toolchain. This repository does not yet include a packaged executable or a public web demo.
+Running on Windows requires the Flutter Windows toolchain; on a connected Android device, run `flutter run` directly. No packaged executable or public web demo is published yet.
 
 ## Roadmap
 
-- Reproduce and document auto-layout failures with concrete graph examples.
-- Compare the initial and revised layout behavior using dated screenshots or diagrams.
-- Add tests for cycles, multiple roots, dense graphs, mixed bubble sizes, and bounds pressure as those cases are investigated.
-- Publish an accessible working demonstration and state its platform requirements.
+- Document auto-layout edge cases with concrete graph examples.
+- Add before/after screenshots showing layout changes.
+- Expand tests for cycles, multiple roots, dense graphs, mixed bubble sizes, and tight bounds.
+- Publish a demo video once finalized.
 
 ## Credits and collaborators
 
-I built Bubblenotes primarily independently. Nikolai Carnaghi — helped design and debug parts of the auto-layout function. He is not presenting an MIT Maker Portfolio this year.
+I built Bubblenotes primarily independently. Nikolai Carnaghi helped design and debug parts of the auto-layout function. He is not submitting an MIT Maker Portfolio this year.
