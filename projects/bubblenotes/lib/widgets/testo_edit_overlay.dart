@@ -131,6 +131,8 @@ class _TestoEditOverlayState extends State<TestoEditOverlay> {
               autofocus: true,
               magnifierConfiguration: TextMagnifierConfiguration.disabled,
               enableInteractiveSelection: true,
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
               maxLines: null,
               minLines: null,
               expands: true,

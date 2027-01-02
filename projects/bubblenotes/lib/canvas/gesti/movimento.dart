@@ -122,6 +122,12 @@ extension Movimento on CanvasGestures {
     if (state.modoDito == ModoDito.spostaBolla &&
         state.bollaGesto != null &&
         state.offsetDrag != null) {
+      if (_twoFingerBubbleMove && !_touchMoved) {
+        final start = _touchPointerDownPositions[evento.pointer];
+        if (start != null && (evento.localPosition - start).distance <= 14) {
+          return;
+        }
+      }
       final mondoPos = _bubbleMovePointerPosition(evento.localPosition);
       _touchMoved = true;
       if (!_historyRecordedForActiveGesture) {
@@ -179,6 +185,16 @@ extension Movimento on CanvasGestures {
     }
 
     if (state.pennaAttiva && evento.pointer == _pointerDisegnoAttivo) {
+      if (_isTouchLike(evento.kind) &&
+          !_historyRecordedForActiveGesture &&
+          state.strumentoAttivo != Strumento.lasso) {
+        final start = _touchPointerDownPositions[evento.pointer];
+        if (start != null && (evento.localPosition - start).distance <= 14) {
+          return;
+        }
+        state.recordHistory();
+        _historyRecordedForActiveGesture = true;
+      }
       final mondoPos = toWorld(evento.localPosition);
 
       if (state.strumentoAttivo == Strumento.lasso) {
@@ -665,52 +681,15 @@ extension Movimento on CanvasGestures {
             newPos = originalPos;
           }
         }
-        final sx = newW / originalSize.width;
-        final sy = newH / originalSize.height;
+        final delta = newPos - bolla.posizione;
         bolla.posizione = newPos;
         bolla.larghezza = newW;
         bolla.altezza = newH;
-        final originalStrokes = _originalBubbleResizeStrokes;
-        if (originalStrokes != null) {
-          for (
-            var i = 0;
-            i < bolla.strokes.length && i < originalStrokes.length;
-            i++
-          ) {
-            final target = bolla.strokes[i];
-            final original = originalStrokes[i];
-            for (
-              var j = 0;
-              j < target.punti.length && j < original.punti.length;
-              j++
-            ) {
-              target.punti[j].posizione = Offset(
-                original.punti[j].posizione.dx * sx,
-                original.punti[j].posizione.dy * sy,
-              );
-            }
-          }
-        }
-        final originalPins = _originalBubbleResizePins;
-        if (originalPins != null) {
-          bolla.spilliRelativi = originalPins
-              .map((p) => Offset(p.dx * sx, p.dy * sy))
-              .toList();
-        }
-        for (final m in state.media.where(
-          (m) => m.parentBubbleId == bolla.id,
-        )) {
-          final original = _originalBubbleChildMedia[m.id];
-          if (original == null) continue;
-          final local = original.pos - originalPos;
-          m.posizione = newPos + Offset(local.dx * sx, local.dy * sy);
-          m.larghezza = math.max(1.0, original.size.width * sx);
-          m.altezza = math.max(1.0, original.size.height * sy);
-          m.fontSize = original.fontSize * math.min(sx, sy);
-          if (original.pathPoints.isNotEmpty) {
-            m.pathPoints = original.pathPoints
-                .map((p) => Offset(p.dx * sx, p.dy * sy))
-                .toList();
+        if (delta != Offset.zero) {
+          for (final m in state.media.where(
+            (m) => m.parentBubbleId == bolla.id,
+          )) {
+            m.posizione += delta;
           }
         }
         state.markManualBubbleLayoutEdit();

@@ -13,6 +13,7 @@ import '../models/canvas_tool.dart';
 import '../models/note_document.dart';
 import '../models/stroke.dart';
 import '../models/media_object.dart';
+import 'arrow_router.dart';
 import 'canvas_state.dart';
 import 'bubble_animator.dart';
 import 'stroke_smoother.dart';
@@ -73,13 +74,6 @@ class CanvasGestures {
   int? _bubbleMenuHoldPointer;
   Offset? _bubbleMenuHoldStart;
   Timer? _bubbleMenuHoldTimer;
-  Map<
-    String,
-    ({Offset pos, Size size, List<Offset> pathPoints, double fontSize})
-  >
-  _originalBubbleChildMedia = {};
-  List<Stroke>? _originalBubbleResizeStrokes;
-  List<Offset>? _originalBubbleResizePins;
   Size? _originalBollaSize;
   bool _historyRecordedForActiveGesture = false;
   Rect? _lassoMoveOriginalBounds;
@@ -527,6 +521,8 @@ class CanvasGestures {
     _manualPanPointers
       ..clear()
       ..addAll(pointers);
+    _maxTouchCount = math.max(_maxTouchCount, _manualPanPointers.length);
+    _touchGestureStart ??= DateTime.now();
     state.pennaAttiva = false;
     _pointerDisegnoAttivo = null;
     _emaPrecedente = null;
@@ -577,6 +573,16 @@ class CanvasGestures {
     final center =
         positions.reduce((a, b) => a + b) / positions.length.toDouble();
     final previous = _manualPanLastCenter;
+    if (!_touchMoved) {
+      _touchMoved = _manualPanPointers.any((pointer) {
+        final start = _touchPointerDownPositions[pointer];
+        final current = _touchPointerPositions[pointer];
+        return start != null &&
+            current != null &&
+            (current - start).distance > 14;
+      });
+      if (!_touchMoved) return;
+    }
     _manualPanLastCenter = center;
     if (previous == null) return;
     final delta = center - previous;
@@ -815,9 +821,6 @@ class CanvasGestures {
     state.mediaDragOffset = null;
     _mainTouchPointer = null;
     _movingBubbleMedia = const [];
-    _originalBubbleResizeStrokes = null;
-    _originalBubbleResizePins = null;
-    _originalBubbleChildMedia.clear();
     _pendingImageCropToggleId = null;
     _pendingImageCropMoved = false;
     _pendingImageCropToggleStart = null;

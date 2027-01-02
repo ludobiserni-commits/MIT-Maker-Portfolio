@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
+import '../canvas/arrow_router.dart';
 import '../canvas/bubble_animator.dart';
 import '../canvas/canvas_state.dart';
 import '../canvas/selezione.dart';

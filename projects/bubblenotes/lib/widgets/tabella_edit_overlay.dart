@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/media_object.dart';
@@ -122,6 +124,15 @@ class _TabellaEditOverlayState extends State<TabellaEditOverlay> {
       m.celleTabella[r].add('');
     }
     m.celleTabella[r][c] = testo;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: testo.isEmpty ? ' ' : testo,
+        style: TextStyle(fontSize: m.fontSize * 0.7),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: math.max(1.0, m.larghezza / m.colonneTabella - 8));
+    m.altezza = math.max(m.altezza, (painter.height + 8) * m.righeTabella);
+    painter.dispose();
     widget.onChanged(m);
   }
 
@@ -197,6 +208,8 @@ class _TabellaEditOverlayState extends State<TabellaEditOverlay> {
       ),
       child: TextField(
         controller: controller,
+        keyboardType: TextInputType.multiline,
+        textInputAction: TextInputAction.newline,
         maxLines: null,
         minLines: null,
         expands: true,

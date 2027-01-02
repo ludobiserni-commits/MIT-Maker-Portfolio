@@ -156,10 +156,11 @@ extension PitturaMedia on CanvasPainter {
           ),
           textAlign: TextAlign.left,
           textDirection: TextDirection.ltr,
-          maxLines: 4,
-          ellipsis: '\u2026',
-        )..layout(maxWidth: cellaRect.width - 8);
+        )..layout(maxWidth: math.max(1.0, cellaRect.width - 8));
+        canvas.save();
+        canvas.clipRect(cellaRect);
         tp.paint(canvas, cellaRect.topLeft + const Offset(4, 4));
+        canvas.restore();
       }
     }
   }

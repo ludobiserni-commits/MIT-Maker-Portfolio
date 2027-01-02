@@ -109,7 +109,6 @@ class NoteStorage {
         transform: Matrix4.translationValues(-origin.dx, -origin.dy, 0),
         viewportSize: size,
         modalitaStudio: false,
-        includeRecognizedText: false,
         renderForExport: true,
       );
       canvas.save();

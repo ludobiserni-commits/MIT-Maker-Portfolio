@@ -283,10 +283,8 @@ extension PitturaBolle on CanvasPainter {
       );
     }
 
-    final righeStimate = (testo.split('\n').length).clamp(1, 20);
-    final padding = 10.0;
-    final altezzaDisponibile = visual.altezza - padding * 2;
-    final fontSize = (altezzaDisponibile / righeStimate).clamp(10.0, 32.0);
+    const padding = 10.0;
+    const fontSize = 18.0;
 
     final paragrafi = testo.split('\n');
     double y = area.top + padding;

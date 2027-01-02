@@ -279,9 +279,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _moveSelectedToFolder() async {
-    final controller = TextEditingController(
-      text: _folderFilter == 'Tutte' ? '' : _folderFilter,
-    );
+    var folderName = _folderFilter == 'Tutte' ? '' : _folderFilter;
     final existingFolders = _folderPaths;
 
     final folder = await showDialog<String>(
@@ -294,8 +292,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(
-                  controller: controller,
+                TextFormField(
+                  initialValue: folderName,
+                  onChanged: (value) => folderName = value,
                   autofocus: true,
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
@@ -337,13 +336,12 @@ class _HomeScreenState extends State<HomeScreen> {
             child: const Text('Annulla'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, controller.text),
+            onPressed: () => Navigator.pop(ctx, folderName),
             child: const Text('Salva'),
           ),
         ],
       ),
     );
-    controller.dispose();
     if (!mounted || folder == null || folder.trim().isEmpty) return;
     for (final doc in _library.where((d) => _selectedDocs.contains(d.id))) {
       doc.cartella = _normalizeFolder(folder);
@@ -830,17 +828,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                           }
                                         },
                                         onMoveFolder: () async {
-                                          final c = TextEditingController(
-                                            text: doc.cartella ?? '',
-                                          );
+                                          var folderName = doc.cartella ?? '';
                                           final folder = await showDialog<String>(
                                             context: context,
                                             builder: (ctx) => AlertDialog(
                                               title: const Text(
                                                 'Sposta in cartella',
                                               ),
-                                              content: TextField(
-                                                controller: c,
+                                              content: TextFormField(
+                                                initialValue: folderName,
+                                                onChanged: (value) =>
+                                                    folderName = value,
                                                 autofocus: true,
                                                 decoration:
                                                     const InputDecoration(
@@ -858,15 +856,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   onPressed: () =>
                                                       Navigator.pop(
                                                         ctx,
-                                                        c.text,
+                                                        folderName,
                                                       ),
                                                   child: const Text('Salva'),
                                                 ),
                                               ],
                                             ),
                                           );
-                                          c.dispose();
-                                          if (folder == null) return;
+                                          if (folder == null || !mounted) {
+                                            return;
+                                          }
                                           doc.cartella = _normalizeFolder(
                                             folder,
                                           );

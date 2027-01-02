@@ -203,17 +203,79 @@ extension Gomma on CanvasGestures {
 
   ({Bolla sorgente, Connessione conn})? connessioneToccata(Offset mondoPos) {
     final mappa = {for (final b in state.bolle) b.id: b};
+    final counts = <(String, LatoBolla), int>{};
+    final indices = <(String, LatoBolla), int>{};
     for (final b in state.bolle) {
       for (final conn in b.connessioni) {
         final f = mappa[conn.idDestinazione];
-        if (f != null) {
-          if (distanzaPuntoSegmento(mondoPos, b.centro, f.centro) < 60.0) {
-            return (sorgente: b, conn: conn);
+        if (f == null) continue;
+        final start = (b.id, b.latoVerso(f.centro));
+        final end = (f.id, f.latoVerso(b.centro));
+        counts[start] = (counts[start] ?? 0) + 1;
+        counts[end] = (counts[end] ?? 0) + 1;
+      }
+    }
+    ({Bolla sorgente, Connessione conn})? nearest;
+    var distance = (12.0 / state.transformation.value.getMaxScaleOnAxis())
+        .clamp(6.0, 60.0);
+    for (final b in state.bolle) {
+      if (!b.sempreVisibile &&
+          state.profonditaVisibile < 99 &&
+          state.profonditaBolla(b.id) > state.profonditaVisibile) {
+        continue;
+      }
+      for (final conn in b.connessioni) {
+        final f = mappa[conn.idDestinazione];
+        if (f == null) continue;
+        if (!f.sempreVisibile &&
+            state.profonditaVisibile < 99 &&
+            state.profonditaBolla(f.id) > state.profonditaVisibile) {
+          continue;
+        }
+        final lp = b.latoVerso(f.centro);
+        final la = f.latoVerso(b.centro);
+        final start = (b.id, lp);
+        final end = (f.id, la);
+        final outIdx = indices[start] ?? 0;
+        indices[start] = outIdx + 1;
+        final inIdx = indices[end] ?? 0;
+        indices[end] = inIdx + 1;
+        final outTotal = counts[start]!;
+        final da = conn.spilloPartenzaIndex != null
+            ? b.puntoConnessione(lp, spilloIndex: conn.spilloPartenzaIndex)
+            : ArrowRouter.spacedPoint(b, lp, outIdx, outTotal);
+        final a = conn.spilloArrivoIndex != null
+            ? f.puntoConnessione(la, spilloIndex: conn.spilloArrivoIndex)
+            : ArrowRouter.spacedPoint(f, la, inIdx, counts[end]!);
+        final path = ArrowRouter.connectionPath(
+          da,
+          a,
+          latoPartenza: lp,
+          latoArrivo: la,
+          tema: state.document.tema,
+          backoff: state.stileBolla.spessoreBordo / 2 + 1.0,
+          laneOffset: outTotal > 1 ? (outIdx - (outTotal - 1) / 2) * 12.0 : 0,
+        );
+        if (!path.getBounds().inflate(distance).contains(mondoPos)) continue;
+        for (final metric in path.computeMetrics()) {
+          var previous = metric.getTangentForOffset(0)?.position;
+          if (previous == null) continue;
+          for (var d = 4.0; d < metric.length + 4; d += 4) {
+            final point = metric
+                .getTangentForOffset(math.min(d, metric.length))
+                ?.position;
+            if (point == null) continue;
+            final current = distanzaPuntoSegmento(mondoPos, previous!, point);
+            if (current < distance) {
+              distance = current;
+              nearest = (sorgente: b, conn: conn);
+            }
+            previous = point;
           }
         }
       }
     }
-    return null;
+    return nearest;
   }
 
   void aggiornaGomma(Offset mondoPos) {

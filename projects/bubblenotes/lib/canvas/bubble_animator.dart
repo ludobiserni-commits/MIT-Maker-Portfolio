@@ -72,8 +72,8 @@ class BubbleAnimator {
   final Map<String, BubbleVisualState> _states = {};
   static const double _raggioBase = 16.0;
   static const double _espansione = 8.0;
-  static const double _margineMin = 8.0;
-  static const double _margineMax = 40.0;
+  static const double _margineMin = 16.0;
+  static const double _margineMax = 80.0;
 
   BubbleVisualState stateFor(Bolla bolla) => _states.putIfAbsent(
     bolla.id,

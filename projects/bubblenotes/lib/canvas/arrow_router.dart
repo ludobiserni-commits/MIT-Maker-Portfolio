@@ -2,11 +2,114 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import '../models/canvas_tool.dart';
 import '../models/stroke.dart';
 
 // instradamento delle frecce da eseguire dopo l'auto layout
 class ArrowRouter {
   ArrowRouter._();
+
+  static Offset spacedPoint(Bolla b, LatoBolla lato, int idx, int total) {
+    if (total <= 1) return b.puntoConnessione(lato);
+    final factor = (idx + 1) / (total + 1);
+    switch (lato) {
+      case LatoBolla.sopra:
+        return Offset(b.posizione.dx + b.larghezza * factor, b.posizione.dy);
+      case LatoBolla.basso:
+        return Offset(
+          b.posizione.dx + b.larghezza * factor,
+          b.posizione.dy + b.altezza,
+        );
+      case LatoBolla.sinistro:
+        return Offset(b.posizione.dx, b.posizione.dy + b.altezza * factor);
+      case LatoBolla.destro:
+        return Offset(
+          b.posizione.dx + b.larghezza,
+          b.posizione.dy + b.altezza * factor,
+        );
+    }
+  }
+
+  static Path connectionPath(
+    Offset da,
+    Offset a, {
+    required LatoBolla latoPartenza,
+    required LatoBolla latoArrivo,
+    required PacchettoGrafico tema,
+    required double backoff,
+    double laneOffset = 0.0,
+  }) {
+    final dxFull = a.dx - da.dx;
+    final dyFull = a.dy - da.dy;
+    final distFull = math.sqrt(dxFull * dxFull + dyFull * dyFull);
+    if (distFull < 1.0) return Path();
+
+    final aScostata = Offset(
+      a.dx - (dxFull / distFull) * backoff,
+      a.dy - (dyFull / distFull) * backoff,
+    );
+    final daScostata = Offset(
+      da.dx + (dxFull / distFull) * backoff,
+      da.dy + (dyFull / distFull) * backoff,
+    );
+
+    final pathCurve = Path()..moveTo(daScostata.dx, daScostata.dy);
+
+    if (tema == PacchettoGrafico.ortogonale ||
+        tema == PacchettoGrafico.minimalista) {
+      if (latoPartenza == LatoBolla.destro ||
+          latoPartenza == LatoBolla.sinistro) {
+        final midX = (daScostata.dx + aScostata.dx) / 2 + laneOffset;
+        pathCurve.lineTo(midX, daScostata.dy);
+        pathCurve.lineTo(midX, aScostata.dy);
+      } else {
+        final midY = (daScostata.dy + aScostata.dy) / 2 + laneOffset;
+        pathCurve.lineTo(daScostata.dx, midY);
+        pathCurve.lineTo(aScostata.dx, midY);
+      }
+      pathCurve.lineTo(aScostata.dx, aScostata.dy);
+    } else {
+      final dx = aScostata.dx - daScostata.dx;
+      final dy = aScostata.dy - daScostata.dy;
+      final distanza = math.sqrt(dx * dx + dy * dy);
+
+      final curveMult = 0.3;
+      final controlPointOffset = math.max(20.0, distanza * curveMult);
+
+      Offset cp1 = daScostata;
+      if (latoPartenza == LatoBolla.destro) {
+        cp1 = Offset(daScostata.dx + controlPointOffset, daScostata.dy);
+      } else if (latoPartenza == LatoBolla.sinistro) {
+        cp1 = Offset(daScostata.dx - controlPointOffset, daScostata.dy);
+      } else if (latoPartenza == LatoBolla.sopra) {
+        cp1 = Offset(daScostata.dx, daScostata.dy - controlPointOffset);
+      } else if (latoPartenza == LatoBolla.basso) {
+        cp1 = Offset(daScostata.dx, daScostata.dy + controlPointOffset);
+      }
+
+      Offset cp2 = aScostata;
+      if (latoArrivo == LatoBolla.destro) {
+        cp2 = Offset(aScostata.dx + controlPointOffset, aScostata.dy);
+      } else if (latoArrivo == LatoBolla.sinistro) {
+        cp2 = Offset(aScostata.dx - controlPointOffset, aScostata.dy);
+      } else if (latoArrivo == LatoBolla.sopra) {
+        cp2 = Offset(aScostata.dx, aScostata.dy - controlPointOffset);
+      } else if (latoArrivo == LatoBolla.basso) {
+        cp2 = Offset(aScostata.dx, aScostata.dy + controlPointOffset);
+      }
+
+      pathCurve.cubicTo(
+        cp1.dx,
+        cp1.dy,
+        cp2.dx,
+        cp2.dy,
+        aScostata.dx,
+        aScostata.dy,
+      );
+    }
+
+    return pathCurve;
+  }
 
   // distanza minima tra una freccia e il bordo delle bolle
   static const double margine = 18.0;

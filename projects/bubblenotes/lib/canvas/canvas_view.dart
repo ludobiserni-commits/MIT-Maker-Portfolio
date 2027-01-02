@@ -554,6 +554,11 @@ class CanvasViewState extends State<CanvasView>
         _state.mediaInModificaTestoId != null) {
       return false;
     }
+    if (_state.mediaById(_state.mediaInModificaTestoId ?? '')?.kind ==
+            MediaObjectKind.tabella &&
+        event.logicalKey != LogicalKeyboardKey.escape) {
+      return false;
+    }
     return _handleKeyboardGraphKey(_globalKeyFocusNode, event) ==
         KeyEventResult.handled;
   }
@@ -580,6 +585,12 @@ class CanvasViewState extends State<CanvasView>
             event.logicalKey == LogicalKeyboardKey.backspace)) {
       return KeyEventResult.handled;
     }
+    if (_state.mediaInModificaTestoId != null &&
+        (event.logicalKey == LogicalKeyboardKey.enter ||
+            event.logicalKey == LogicalKeyboardKey.numpadEnter) &&
+        _keyboardTextFocusNode.hasFocus) {
+      return KeyEventResult.ignored;
+    }
     if (event.logicalKey == LogicalKeyboardKey.escape &&
         _state.mediaInModificaTestoId != null) {
       _chiudiModificaTesto();
@@ -592,7 +603,21 @@ class CanvasViewState extends State<CanvasView>
     final activeText = activeTextId == null
         ? null
         : _state.mediaById(activeTextId);
-    if (activeText != null && !_keyboardTextFocusNode.hasFocus) {
+    if (activeText != null &&
+        activeText.kind == MediaObjectKind.testo &&
+        !_keyboardTextFocusNode.hasFocus) {
+      if (event.logicalKey == LogicalKeyboardKey.enter ||
+          event.logicalKey == LogicalKeyboardKey.numpadEnter) {
+        final value = _keyboardTextController.value;
+        final selection = value.selection.isValid
+            ? value.selection
+            : TextSelection.collapsed(offset: value.text.length);
+        final updated = value.replaced(selection, '\n');
+        _keyboardTextController.value = updated;
+        _updateEditingText(activeText.id, updated.text);
+        _focusKeyboardTextField();
+        return KeyEventResult.handled;
+      }
       final fallbackCharacter =
           event.character ??
           (event.logicalKey.keyLabel.length == 1

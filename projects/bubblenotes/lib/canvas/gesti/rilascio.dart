@@ -2,6 +2,10 @@ part of '../canvas_gestures.dart';
 
 extension Rilascio on CanvasGestures {
   void handlePointerUp(PointerUpEvent evento) {
+    if (_isTouchLike(evento.kind) &&
+        !_touchPointerDownPositions.containsKey(evento.pointer)) {
+      return;
+    }
     _dropPipetteInMultiTouch(evento.pointer);
     if (_mainTouchPointer == evento.pointer &&
         !_isTouchLike(evento.kind) &&
@@ -28,6 +32,7 @@ extension Rilascio on CanvasGestures {
           ..addAll(_manualPanPointers);
         return;
       }
+      _completeMultiFingerTap();
       _stopTouchPan();
       onChanged();
       return;
@@ -412,6 +417,14 @@ extension Rilascio on CanvasGestures {
         }
       }
 
+      if (isTouch &&
+          !strumentoGomma &&
+          state.strokeCorrente.isNotEmpty &&
+          !_historyRecordedForActiveGesture) {
+        state.recordHistory();
+        _historyRecordedForActiveGesture = true;
+      }
+
       // tap fermo con penna = singolo punto
       if (!strumentoGomma &&
           state.strokeCorrente.length == 1 &&
@@ -509,9 +522,6 @@ extension Rilascio on CanvasGestures {
         state.lassoDragStart = null;
         state.lassoDragOriginalPos.clear();
       }
-      _originalBubbleResizeStrokes = null;
-      _originalBubbleResizePins = null;
-      _originalBubbleChildMedia.clear();
 
       if (state.modoDito == ModoDito.niente &&
           state.mediaGesto != null &&
@@ -647,6 +657,10 @@ extension Rilascio on CanvasGestures {
   }
 
   void handlePointerCancel(PointerCancelEvent evento) {
+    if (_isTouchLike(evento.kind) &&
+        !_touchPointerDownPositions.containsKey(evento.pointer)) {
+      return;
+    }
     _dropPipetteInMultiTouch(evento.pointer);
     if (_mainTouchPointer == evento.pointer &&
         !_isTouchLike(evento.kind) &&

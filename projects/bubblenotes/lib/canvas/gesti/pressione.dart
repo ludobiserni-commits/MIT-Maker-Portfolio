@@ -17,6 +17,7 @@ extension Pressione on CanvasGestures {
 
       if (_manualTouchPan) {
         _manualPanPointers.add(evento.pointer);
+        _maxTouchCount = math.max(_maxTouchCount, _manualPanPointers.length);
         state.tocchiAttivi.add(evento.pointer);
         _manualPanLastCenter =
             _manualPanPointers
@@ -100,7 +101,7 @@ extension Pressione on CanvasGestures {
               _touchPointerBubbleIds[pointer] != null;
           _touchStartedOnCanvas[pointer] = true;
         }
-        _maxTouchCount = math.max(_maxTouchCount, 2);
+        _maxTouchCount = math.max(_maxTouchCount, activePointers.length + 1);
         _touchGestureStart ??= DateTime.now();
         _movingBubbleMedia = const [];
         if (state.modalitaStudio && state.scritturaColDito) {
@@ -589,7 +590,8 @@ extension Pressione on CanvasGestures {
           return;
         }
       } else {
-        state.recordHistory();
+        _historyRecordedForActiveGesture = !_isTouchLike(evento.kind);
+        if (_historyRecordedForActiveGesture) state.recordHistory();
         state.pennaAttiva = true;
         state.bollaAttiva = bolla;
         if (bolla != null) {
@@ -1168,21 +1170,6 @@ extension Pressione on CanvasGestures {
         } else if (tocco.modo == ModoDito.ridimensiona) {
           _originalBollaSize = Size(bolla.larghezza, bolla.altezza);
           _originalBollaPos = bolla.posizione;
-          _originalBubbleResizeStrokes = bolla.strokes
-              .map(_copyStroke)
-              .toList();
-          _originalBubbleResizePins = List<Offset>.from(bolla.spilliRelativi);
-          _originalBubbleChildMedia = {
-            for (final m in state.media.where(
-              (m) => m.parentBubbleId == bolla.id,
-            ))
-              m.id: (
-                pos: m.posizione,
-                size: Size(m.larghezza, m.altezza),
-                pathPoints: List<Offset>.from(m.pathPoints),
-                fontSize: m.fontSize,
-              ),
-          };
           final local = mondoPos - bolla.posizione;
           final distTopLeft = local.distanceSquared;
           final distBottomRight =
@@ -1214,16 +1201,15 @@ extension Pressione on CanvasGestures {
         // tap su un collegamento: cambia il tipo di freccia
         final toccata = connessioneToccata(mondoPos);
         if (toccata != null) {
-          state.recordHistory();
           var list = state.document.tipiFrecciaAbilitati.toList();
-          if (list.length <= 1) {
-            list = TipoFreccia.values.toList();
-          }
+          if (list.isEmpty) list = TipoFreccia.values.toList();
           final currIdx = list.indexOf(toccata.conn.tipo);
-          if (currIdx >= 0) {
-            toccata.conn.tipo = list[(currIdx + 1) % list.length];
-          } else {
-            toccata.conn.tipo = list.first;
+          final next = currIdx < 0
+              ? list.first
+              : list[(currIdx + 1) % list.length];
+          if (next != toccata.conn.tipo) {
+            state.recordHistory();
+            toccata.conn.tipo = next;
           }
           onChanged();
           return;
